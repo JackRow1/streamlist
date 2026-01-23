@@ -1,17 +1,56 @@
-import { Link } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 import "./Navbar.css";
+import { useCart } from "../context/CartContext";
 
 function Navbar() {
+  const { cartItems = [] } = useCart();
+
+  const itemCount = cartItems.reduce(
+    (sum, item) => sum + (item.quantity ?? 0),
+    0
+  );
+
+  const linkClass = ({ isActive }) => (isActive ? "active" : "");
+
   return (
-    <nav className="navbar">
-      <h2>StreamList</h2>
-      <div className="links">
-        <Link to="/">Home</Link>
-        <Link to="/movies">Movies</Link>
-        <Link to="/cart">Cart</Link>
-        <Link to="/about">About</Link>
+    <div className="navbar">
+      <div className="nav-left">
+        <NavLink to="/" className="logo">
+          StreamList
+        </NavLink>
+
+        <div className="nav-links">
+          <NavLink to="/cart" className={linkClass}>
+            Cart
+            {itemCount > 0 && (
+              <span className="cart-badge">{itemCount}</span>
+            )}
+          </NavLink>
+
+          <NavLink to="/subscriptions" className={linkClass}>
+            Subscriptions
+          </NavLink>
+
+          <NavLink to="/browse" className={linkClass}>
+            Movies
+          </NavLink>
+
+          <NavLink to="/about" className={linkClass}>
+            About
+          </NavLink>
+        </div>
       </div>
-    </nav>
+
+      <div className="nav-right">
+        <div className="search-box">
+          <input type="text" placeholder="Search" aria-label="Search movies" />
+        </div>
+
+        <div className="account-icon" title="Account">
+          👤
+        </div>
+      </div>
+    </div>
   );
 }
 

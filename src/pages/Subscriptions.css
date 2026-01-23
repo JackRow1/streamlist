@@ -1,0 +1,44 @@
+.subs-page {
+  padding: 30px;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.subtitle {
+  color: #64748b;
+  margin-bottom: 14px;
+}
+
+.warning {
+  background: #fef3c7;
+  border: 1px solid #f59e0b;
+  padding: 10px;
+  margin: 12px 0;
+  border-radius: 6px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.card {
+  border: 1px solid #cbd5e1;
+  padding: 16px;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.price {
+  font-weight: 700;
+}
+
+.btn {
+  padding: 8px 12px;
+  border: none;
+  background: #0f172a;
+  color: #fff;
+  border-radius: 6px;
+  cursor: pointer;
+}

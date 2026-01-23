@@ -1,0 +1,206 @@
+.lists-page {
+  padding: 30px;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.saved-streams-label {
+  display: inline-block;
+  border: 1px dashed #cbd5e1;
+  padding: 8px 12px;
+  margin: 8px 0 14px;
+  font-size: 12px;
+  color: #475569;
+}
+
+.flow-box {
+  border: 1px solid #93c5fd;
+  background: #eff6ff;
+  padding: 10px;
+  margin-bottom: 18px;
+  font-size: 13px;
+}
+
+.add-form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 12px;
+  max-width: 720px;
+}
+
+.add-form input {
+  flex: 1;
+  border: 1px solid #cbd5e1;
+  padding: 10px 12px;
+  border-radius: 3px;
+}
+
+.icon-btn {
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  padding: 8px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.filters {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.filter-btn {
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  padding: 8px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.stream-card {
+  border: 1px solid #cbd5e1;
+  background: #fff;
+}
+
+.thumb {
+  height: 120px;
+  background: #e5e7eb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.card-lines {
+  padding: 10px 12px;
+}
+
+.line {
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.line.done {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+.line.muted {
+  margin-top: 6px;
+  font-weight: 400;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.card-actions {
+  padding: 10px 12px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.watch {
+  flex: 1;
+  background: #fff;
+  border: 1px solid #cbd5e1;
+  padding: 8px 10px;
+  cursor: pointer;
+}
+
+.small-icon {
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.edit-row {
+  padding: 10px 12px 14px;
+  display: flex;
+  gap: 8px;
+}
+
+.edit-row input {
+  flex: 1;
+  border: 1px solid #cbd5e1;
+  padding: 8px 10px;
+}
+
+.edit-row button {
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  cursor: pointer;
+  width: 36px;
+}
+
+.empty-state {
+  margin-top: 22px;
+  border: 1px dashed #cbd5e1;
+  padding: 24px;
+  text-align: center;
+}
+
+.tv {
+  font-size: 26px;
+  margin-bottom: 8px;
+}
+
+.empty-text {
+  color: #64748b;
+  margin-bottom: 10px;
+}
+
+.browse-btn {
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+/* ----------------------------- */
+/* Responsive Breakpoints        */
+/* ----------------------------- */
+
+@media (max-width: 1100px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(220px, 1fr));
+  }
+}
+
+@media (max-width: 800px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(220px, 1fr));
+  }
+
+  .lists-page {
+    padding: 22px;
+  }
+}
+
+@media (max-width: 520px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .add-form {
+    flex-direction: column;
+  }
+
+  .filters {
+    flex-wrap: wrap;
+  }
+
+  .lists-page {
+    padding: 16px;
+  }
+}

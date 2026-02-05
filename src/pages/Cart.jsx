@@ -3,25 +3,14 @@ import "./Cart.css";
 import { Link } from "react-router-dom";
 
 function Cart() {
-  const {
-    cartItems = [],
-    updateQuantity,
-    removeItem,
-    clearCart,
-  } = useCart();
+  const { items = [], increment, decrement, removeItem, clearCart, totalPrice } = useCart();
 
-  // Safe price getter (supports price as string/number)
-  const getPrice = (item) => {
-    const raw = item?.price ?? 0;
-    const n = Number(raw);
-    return Number.isFinite(n) ? n : 0;
+  const getTypeLabel = (item) => {
+    const t = item?.type ?? "accessory";
+    if (t === "subscription") return "Subscription";
+    if (t === "rental") return "Rental";
+    return "Accessory";
   };
-
-  const subtotal = cartItems.reduce((sum, item) => {
-    const qty = Number(item?.quantity ?? 1);
-    const safeQty = Number.isFinite(qty) ? qty : 1;
-    return sum + getPrice(item) * safeQty;
-  }, 0);
 
   return (
     <div className="cart-page">
@@ -29,14 +18,13 @@ function Cart() {
       <p className="cart-subtitle">Items ready for purchase</p>
 
       <div className="user-flow">
-        User Flow: Review cart items → Adjust quantity → Remove items → Proceed
-        to checkout
+        User Flow: Review cart items → Adjust quantity → Remove items → Proceed to checkout
       </div>
 
       <div className="cart-layout">
         {/* LEFT: Items */}
         <div className="cart-items">
-          {cartItems.length === 0 ? (
+          {items.length === 0 ? (
             <div className="cart-empty">
               <p>Your cart is empty.</p>
               <Link className="btn" to="/subscriptions">
@@ -44,9 +32,9 @@ function Cart() {
               </Link>
             </div>
           ) : (
-            cartItems.map((item) => {
-              const price = getPrice(item);
-              const qty = item?.quantity ?? 1;
+            items.map((item) => {
+              const price = Number(item.price) || 0;
+              const qty = Number(item.quantity) || 1;
 
               return (
                 <div key={item.id} className="cart-item">
@@ -55,15 +43,14 @@ function Cart() {
                   <div className="cart-info">
                     <div className="cart-title">{item.name ?? "Untitled Item"}</div>
                     <div className="cart-meta">
-                      {item.type === "subscription" ? "Subscription" : "Accessory"} • $
-                      {price.toFixed(2)}
+                      {getTypeLabel(item)} • ${price.toFixed(2)}
                     </div>
                   </div>
 
                   <div className="cart-actions">
                     <button
                       className="qty-btn"
-                      onClick={() => updateQuantity(item.id, qty - 1)}
+                      onClick={() => decrement(item.id)}
                       disabled={qty <= 1}
                       title="Decrease"
                     >
@@ -74,7 +61,7 @@ function Cart() {
 
                     <button
                       className="qty-btn"
-                      onClick={() => updateQuantity(item.id, qty + 1)}
+                      onClick={() => increment(item.id)}
                       title="Increase"
                     >
                       +
@@ -93,7 +80,7 @@ function Cart() {
             })
           )}
 
-          {cartItems.length > 0 && (
+          {items.length > 0 && (
             <div className="cart-bottom-actions">
               <Link className="btn" to="/subscriptions">
                 ← Continue Shopping
@@ -111,7 +98,7 @@ function Cart() {
           <div className="summary-box">
             <div className="summary-row">
               <span>Subtotal</span>
-              <span>${subtotal.toFixed(2)}</span>
+              <span>${(Number(totalPrice) || 0).toFixed(2)}</span>
             </div>
 
             <div className="summary-row small">
@@ -119,7 +106,7 @@ function Cart() {
               <span>Calculated at checkout</span>
             </div>
 
-            <button className="checkout-btn" disabled={cartItems.length === 0}>
+            <button className="checkout-btn" disabled={items.length === 0}>
               CHECKOUT
             </button>
           </div>

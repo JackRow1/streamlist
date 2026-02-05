@@ -1,5 +1,3 @@
-// SRS 2.2 – Movie Discovery and Browsing (TMDB Integrated)
-
 import { useEffect, useMemo, useState } from "react";
 import "./Movies.css";
 import { useCart } from "../context/CartContext";
@@ -7,7 +5,6 @@ import { useCart } from "../context/CartContext";
 const TMDB_BASE = "https://api.themoviedb.org/3";
 const TMDB_IMG = "https://image.tmdb.org/t/p/w342";
 
-// helper: safe year
 const getYear = (dateStr) => (dateStr ? String(dateStr).slice(0, 4) : "—");
 
 function Movies({ showToast }) {
@@ -17,8 +14,6 @@ function Movies({ showToast }) {
   const [results, setResults] = useState([]);
   const [loading, setLoading] = useState(false);
   const [errMsg, setErrMsg] = useState("");
-
-  // optional UI filters (still local)
   const [rating, setRating] = useState("All");
 
   const fetchMovies = async (searchText) => {
@@ -28,19 +23,24 @@ function Movies({ showToast }) {
       return;
     }
 
+    const safeSearch = (searchText || "").trim();
+    if (!safeSearch) {
+      setErrMsg("Please enter a movie title to search.");
+      return;
+    }
+
     setLoading(true);
     setErrMsg("");
 
     try {
       const url =
         `${TMDB_BASE}/search/movie?api_key=${apiKey}` +
-        `&query=${encodeURIComponent(searchText)}` +
+        `&query=${encodeURIComponent(safeSearch)}` +
         `&include_adult=false&language=en-US&page=1`;
 
       const res = await fetch(url);
       if (!res.ok) throw new Error(`TMDB request failed (${res.status})`);
       const data = await res.json();
-
       setResults(Array.isArray(data.results) ? data.results : []);
     } catch (e) {
       setErrMsg(e?.message || "Error fetching from TMDB.");
@@ -49,9 +49,9 @@ function Movies({ showToast }) {
     }
   };
 
-  // initial search so /browse isn't empty
   useEffect(() => {
     fetchMovies(query);
+    // initial fetch only (keeps your existing behavior)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -62,15 +62,19 @@ function Movies({ showToast }) {
   }, [results, rating]);
 
   const addMovieToCart = (movie) => {
-    // Treat as a rental item (flat price just for demo)
     const rentalPrice = 3.99;
 
-    addItem({
+    const res = addItem({
       id: `tmdb-${movie.id}`,
       name: movie.title || "Untitled",
       price: rentalPrice,
       type: "rental",
     });
+
+    if (res?.error) {
+      showToast?.(res.error);
+      return;
+    }
 
     showToast?.(`Added to cart: ${movie.title}`);
   };
@@ -85,9 +89,8 @@ function Movies({ showToast }) {
       </div>
 
       <div className="filter-row">
-        {/* Simple rating filter (vote_average) */}
         <select value={rating} onChange={(e) => setRating(e.target.value)}>
-          <option value="All">RATING FILTER</option>
+          <option value="All">All Ratings</option>
           <option value="7">7.0+</option>
           <option value="6">6.0+</option>
           <option value="5">5.0+</option>
@@ -110,11 +113,7 @@ function Movies({ showToast }) {
         </button>
       </div>
 
-      {errMsg && (
-        <div style={{ marginBottom: 12, color: "#b91c1c" }}>
-          {errMsg}
-        </div>
-      )}
+      {errMsg && <div style={{ marginBottom: 12, color: "#b91c1c" }}>{errMsg}</div>}
 
       <div className="section-row">
         <h2>Results</h2>
@@ -140,26 +139,16 @@ function Movies({ showToast }) {
 
             <div className="movie-meta">
               <div className="movie-title">{m.title}</div>
-
               <div className="movie-sub">
                 {getYear(m.release_date)} • ⭐ {(m.vote_average ?? 0).toFixed(1)} • Votes:{" "}
                 {m.vote_count ?? 0}
               </div>
-
-              <div className="movie-desc">
-                {m.overview ? m.overview : "No overview available."}
-              </div>
-
-              <div className="movie-availability">
-                TMDB ID: {m.id}
-              </div>
+              <div className="movie-desc">{m.overview || "No overview available."}</div>
+              <div className="movie-availability">TMDB ID: {m.id}</div>
             </div>
 
             <div className="movie-actions">
-              <button
-                className="primary-btn"
-                onClick={() => alert("Player page placeholder (SRS 2.4).")}
-              >
+              <button className="primary-btn" onClick={() => alert("Player page placeholder (SRS 2.4).")}>
                 PLAY
               </button>
 
@@ -171,11 +160,7 @@ function Movies({ showToast }) {
                 <span className="material-symbols-outlined">playlist_add</span>
               </button>
 
-              <button
-                className="secondary-btn"
-                onClick={() => addMovieToCart(m)}
-                title="Add to Cart"
-              >
+              <button className="secondary-btn" onClick={() => addMovieToCart(m)} title="Add to Cart">
                 <span className="material-symbols-outlined">add_shopping_cart</span>
               </button>
             </div>
@@ -184,9 +169,7 @@ function Movies({ showToast }) {
       </div>
 
       {!loading && filtered.length === 0 && !errMsg && (
-        <div style={{ marginTop: 16, color: "#64748b" }}>
-          No results. Try another search.
-        </div>
+        <div style={{ marginTop: 16, color: "#64748b" }}>No results. Try another search.</div>
       )}
     </div>
   );

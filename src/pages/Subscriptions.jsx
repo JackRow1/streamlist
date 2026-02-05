@@ -1,61 +1,54 @@
+import "./Subscriptions.css";
 import { subscriptions, accessories } from "../data/Data";
 import { useCart } from "../context/CartContext";
-import { useState } from "react";
-import { Link } from "react-router-dom";
-import "./Subscriptions.css";
 
 function Subscriptions({ showToast }) {
-  const { addItem } = useCart();
-  const [warning, setWarning] = useState("");
+  const { addItem, warning } = useCart();
 
-  const handleAdd = (item) => {
-    const result = addItem(item);
+  const handleAdd = (product) => {
+    const res = addItem({
+      id: product.id,
+      name: product.name,
+      price: product.price,
+      type: product.type, // "subscription" or "accessory"
+    });
 
-    if (result?.error) {
-      setWarning(result.error);
-      showToast?.(result.error);
-      setTimeout(() => setWarning(""), 2500);
+    if (res?.error) {
+      showToast?.(res.error);
       return;
     }
 
-    setWarning("");
-    showToast?.(`Added to cart: ${item.name}`);
+    showToast?.(`Added to cart: ${product.name}`);
   };
 
   return (
     <div className="subs-page">
       <h1>Subscriptions</h1>
-      <p className="subtitle">
-        Choose one subscription plan. Accessories can be added multiple times.
-      </p>
-
-      <div style={{ marginBottom: 12 }}>
-        <Link to="/cart">Go to Cart →</Link>
-      </div>
+      <p className="subtitle">Choose a plan or add an accessory</p>
 
       {warning && <div className="warning">{warning}</div>}
 
-      <h2>Subscription Plans</h2>
+      <h2>Plans</h2>
       <div className="grid">
         {subscriptions.map((p) => (
           <div className="card" key={p.id}>
-            <h3>{p.name}</h3>
-            <p className="price">${Number(p.price).toFixed(2)}</p>
+            <div>{p.name}</div>
+            <div className="price">${Number(p.price).toFixed(2)} / month</div>
             <button className="btn" onClick={() => handleAdd(p)}>
-              Add Subscription
+              Add to Cart
             </button>
           </div>
         ))}
       </div>
 
-      <h2>EZTech Accessories</h2>
+      <h2>Accessories</h2>
       <div className="grid">
         {accessories.map((p) => (
           <div className="card" key={p.id}>
-            <h3>{p.name}</h3>
-            <p className="price">${Number(p.price).toFixed(2)}</p>
+            <div>{p.name}</div>
+            <div className="price">${Number(p.price).toFixed(2)}</div>
             <button className="btn" onClick={() => handleAdd(p)}>
-              Add Accessory
+              Add to Cart
             </button>
           </div>
         ))}

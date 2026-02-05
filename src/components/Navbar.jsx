@@ -3,12 +3,7 @@ import "./Navbar.css";
 import { useCart } from "../context/CartContext";
 
 function Navbar() {
-  const { cartItems = [] } = useCart();
-
-  const itemCount = cartItems.reduce(
-    (sum, item) => sum + (item.quantity ?? 0),
-    0
-  );
+  const { itemCount = 0 } = useCart();
 
   const linkClass = ({ isActive }) => (isActive ? "active" : "");
 
@@ -22,9 +17,7 @@ function Navbar() {
         <div className="nav-links">
           <NavLink to="/cart" className={linkClass}>
             Cart
-            {itemCount > 0 && (
-              <span className="cart-badge">{itemCount}</span>
-            )}
+            {itemCount > 0 && <span className="cart-badge">{itemCount}</span>}
           </NavLink>
 
           <NavLink to="/subscriptions" className={linkClass}>
